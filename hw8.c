@@ -164,30 +164,34 @@ task4(Student students[], int n){
     }
 }
 
+double f(double x){
+    return 1 / (x * x);
+}
+
 int main(){
     srand((unsigned int)time(NULL));
     const double PI = acos(-1);
     
-    int a[ROW][COL];
-    generate_matrix(a);
-    task1_p2a(a);
-    task1_p2a(a);
+    // int a[ROW][COL];
+    // generate_matrix(a);
+    // task1_p2a(a);
+    // task1_p2a(a);
+    // printf("\n");
+
+    task2(sin, 0, 1e10, 0.01);
     printf("\n");
 
-    task2(sin, 0, PI, 0.01);
-    printf("\n");
+    // printf("The sort of the first row of the array above:\n");
+    // task3(a[0]);
+    // printf("\n");
 
-    printf("The sort of the first row of the array above:\n");
-    task3(a[0]);
-    printf("\n");
-
-    Student students[4] = {
-    {1935, "Wang", 3.0, 'M'},
-    {1914, "Jiang", 3.2, 'F'},
-    {1917, "Zhang", 3.9, 'M'},
-    {1931, "Yao", 3.55, 'M'},
-    };
-    task4(students, 4);
+    // Student students[4] = {
+    // {1935, "Wang", 3.0, 'M'},
+    // {1914, "Jiang", 3.2, 'F'},
+    // {1917, "Zhang", 3.9, 'M'},
+    // {1931, "Yao", 3.55, 'M'},
+    // };
+    // task4(students, 4);
 
 
     return 0;
