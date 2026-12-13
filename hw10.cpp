@@ -105,7 +105,7 @@ public:
 };
 
 int main(){
-    Course CProgrammingByOld2die;
+    Course CProgrammingByOld2die(101, "C Programming", 3, 1, 2.0);
     CProgrammingByOld2die.setGrade(2.0);
     std::cout << CProgrammingByOld2die.getGrade();
     return 0;
