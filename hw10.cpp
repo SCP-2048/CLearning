@@ -47,6 +47,15 @@ private:
     std::vector<Course> courses;
     double gpa;
 
+    void calculateGPA(){
+        double score = 0.00, hours = 0.00;
+        for(Course& course : courses){
+            score += course.getGrade() * course.getCreditHours();
+            hours += course.getCreditHours();
+        }
+        gpa = score / hours;
+    }
+
 public:
     Student() = default;
     Student(long long v1,
