@@ -13,7 +13,7 @@ private:
     double grade;
 
 public:
-    Course() = default;
+    // Course() = default;
     Course(long long v1,
     std::string v2,
     int v3,
@@ -53,11 +53,11 @@ private:
             score += course.getGrade() * course.getCreditHours();
             hours += course.getCreditHours();
         }
-        gpa = score / hours;
+        gpa = (hours <= 0) ? 0.0 : score / hours;
     }
 
 public:
-    Student() = default;
+    // Student() = default;
     Student(long long v1,
     std::string v2,
     char v3,
@@ -67,7 +67,7 @@ public:
         name (v2),
         gender (v3),
         major (v4),
-        courses (v5) {}
+        courses (v5) {calculateGPA();}
     
     long long getID() const {return id;}
     const std::string& getName() const {return name;}
@@ -89,7 +89,6 @@ public:
                 return 1;
             }
         }
-        calculateGPA();
         return -1;
     }
 
@@ -101,7 +100,6 @@ public:
                 return 1;
             }
         }
-        calculateGPA();
         return -1;
     }
 };
