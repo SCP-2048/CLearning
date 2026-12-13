@@ -78,15 +78,18 @@ public:
 
     void enrollCourse(const Course& newCourse){
         courses.push_back(newCourse);
+        calculateGPA();
     }
 
     int removeCourse_ByID(int id_remove){
         for(auto it = courses.begin(); it != courses.end(); it++){
             if(it->getID() == id_remove){
                 courses.erase(it);
+                calculateGPA();
                 return 1;
             }
         }
+        calculateGPA();
         return -1;
     }
 
@@ -94,9 +97,11 @@ public:
         for(auto it = courses.begin(); it != courses.end(); it++){
             if(it->getID() == id_update){
                 it->setGrade(newGrade);
+                calculateGPA();
                 return 1;
             }
         }
+        calculateGPA();
         return -1;
     }
 };
